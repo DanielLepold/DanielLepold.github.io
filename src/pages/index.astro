@@ -6,7 +6,7 @@ import SectionHead from '../components/SectionHead.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Icon from '../components/Icon.astro';
 import LogoStrip from '../components/LogoStrip.astro';
-import { site, arc, focus, experience, education, toolbox, spoken } from '../data/site';
+import { site, arc, focus, education, toolbox, spoken } from '../data/site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.filter((p) => p.data.featured);
@@ -108,41 +108,10 @@ const rest = projects.filter((p) => !p.data.featured);
     </div>
   </section>
 
-  <!-- 03 EXPERIENCE -->
-  <section id="experience" class="section">
-    <div class="wrap">
-      <SectionHead num="03" label="Experience">Three areas of <em>my profession</em></SectionHead>
-      <div class="timeline">
-        {experience.map((era) => (
-          <div class="era">
-            <p class="era-name mono reveal">{era.era}</p>
-            <div class="era-roles">
-              {era.roles.map((r) => (
-                <article class:list={['role', 'reveal', { 'role-major': r.title }]}>
-                  <span class="role-dot" aria-hidden="true"></span>
-                  <div class="role-head">
-                    <h3>{r.role} <span class="muted">·</span> <span class="role-co">{r.company}</span></h3>
-                    <p class="mono muted">{r.period}{r.place && ` · ${r.place}`}</p>
-                  </div>
-                  {r.title && <p class="role-title">{r.title}</p>}
-                  <p class="role-body">{r.body}</p>
-                  {r.points && r.points.length > 0 && (
-                    <ul class="role-points">{r.points.map((pt) => <li>{pt}</li>)}</ul>
-                  )}
-                  {r.tags && <ul class="chips">{r.tags.map((t) => <li class="chip">{t}</li>)}</ul>}
-                </article>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 PROJECTS -->
+  <!-- 03 PROJECTS -->
   <section id="projects" class="section">
     <div class="wrap">
-      <SectionHead num="04" label="Research & projects">Research driven <em>by data</em></SectionHead>
+      <SectionHead num="03" label="Research & projects">Research driven <em>by data</em></SectionHead>
 
       <div class="features">
         {featured.map((p, i) => <ProjectCard project={p} variant="feature" index={i} />)}
@@ -154,10 +123,10 @@ const rest = projects.filter((p) => !p.data.featured);
     </div>
   </section>
 
-  <!-- 05 EDUCATION -->
+  <!-- 04 EDUCATION -->
   <section id="education" class="section">
     <div class="wrap">
-      <SectionHead num="05" label="Education">Engineering roots with <em>data-driven branches</em></SectionHead>
+      <SectionHead num="04" label="Education">Engineering roots with <em>data-driven branches</em></SectionHead>
       <ol class="edu">
         {education.map((e) => (
           <li class="edu-item reveal">
@@ -173,10 +142,10 @@ const rest = projects.filter((p) => !p.data.featured);
     </div>
   </section>
 
-  <!-- 06 TOOLBOX -->
+  <!-- 05 TOOLBOX -->
   <section id="toolbox" class="section">
     <div class="wrap">
-      <SectionHead num="06" label="Toolbox">The tools <em>behind the work</em></SectionHead>
+      <SectionHead num="05" label="Toolbox">The tools <em>behind the work</em></SectionHead>
       <div class="tools">
         {toolbox.map((g) => (
           <div class="tool-row reveal">
@@ -188,29 +157,11 @@ const rest = projects.filter((p) => !p.data.featured);
     </div>
   </section>
 
-  <!-- 07 CONTACT -->
+  <!-- 06 CONTACT -->
   <section id="contact" class="section contact">
     <div class="wrap">
-      <p class="section-label mono reveal"><b>07</b> Contact</p>
-      <h2 class="contact-title display reveal" style="--d:.06s">
-        Building something for the <em>built environment</em> or measuring <em>human motion</em>?
-      </h2>
-      <p class="contact-lede reveal" style="--d:.12s">
-        I'm happy to talk about AEC and geospatial software, SDK and backend work, or computer vision for
-        sport science.
-      </p>
-      <div class="contact-mail-row reveal" style="--d:.18s">
-        <a class="contact-mail" href={`mailto:${site.email}`}>
-          {site.email}
-          <Icon name="arrow-up-right" />
-        </a>
-        <button class="copy-btn" type="button" data-copy={site.email} aria-label="Copy e-mail address">
-          <span class="copy-idle"><Icon name="copy" /> Copy</span>
-          <span class="copy-done"><Icon name="check" /> Copied</span>
-        </button>
-        <span class="sr-only" role="status" aria-live="polite"></span>
-      </div>
-      <ul class="contact-links reveal" style="--d:.24s">
+      <p class="section-label mono reveal"><b>06</b> Contact</p>
+      <ul class="contact-links reveal" style="--d:.06s">
         <li><a href={site.links.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" /> LinkedIn</a></li>
         <li><a href={site.links.github} target="_blank" rel="noopener"><Icon name="github" /> GitHub</a></li>
         <li><a href={site.links.medium} target="_blank" rel="noopener"><Icon name="medium" /> Medium</a></li>
@@ -218,37 +169,6 @@ const rest = projects.filter((p) => !p.data.featured);
     </div>
   </section>
 </Base>
-
-<script>
-  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
-    let timer: number | undefined;
-    const status = btn.parentElement?.querySelector('[role="status"]');
-    btn.addEventListener('click', async () => {
-      const text = btn.dataset.copy ?? '';
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        // fallback for browsers without async clipboard access
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch {}
-        ta.remove();
-      }
-      btn.classList.add('copied');
-      if (status) status.textContent = 'E-mail address copied';
-      clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        btn.classList.remove('copied');
-        if (status) status.textContent = '';
-      }, 1800);
-    });
-  });
-</script>
 
 <style>
   /* About */
@@ -457,110 +377,6 @@ const rest = projects.filter((p) => !p.data.featured);
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  /* Experience */
-  .timeline {
-    display: grid;
-    gap: 48px;
-  }
-  .era {
-    display: grid;
-    gap: 16px;
-  }
-  .era-name {
-    color: var(--accent);
-    font-size: 11px;
-  }
-  .era-roles {
-    border-left: 1px solid var(--line-strong);
-    display: grid;
-    gap: 48px;
-    padding-left: 28px;
-  }
-  .role {
-    position: relative;
-    display: grid;
-    gap: 10px;
-    max-width: 76ch;
-  }
-  .role-dot {
-    position: absolute;
-    left: -33px;
-    top: 9px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 1.5px solid var(--accent);
-  }
-  .role-head h3 {
-    font-size: 19px;
-    font-weight: 600;
-    letter-spacing: -0.005em;
-  }
-  .role-co {
-    font-weight: 400;
-    color: var(--ink-2);
-  }
-  .role-head .mono {
-    font-size: 11px;
-    margin-top: 6px;
-  }
-  .role-body {
-    color: var(--ink-2);
-    font-size: 15.5px;
-  }
-  /* highlighted roles: a headline, the longer story, bullet points and tags */
-  .role-major {
-    gap: 14px;
-  }
-  .role-major .role-head {
-    margin-bottom: 4px;
-  }
-  .role-title {
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    font-size: clamp(21px, 2vw, 26px);
-    line-height: 1.2;
-    color: var(--ink);
-  }
-  .role-major .role-body {
-    font-size: 16.5px;
-  }
-  .role-points {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 10px;
-    font-size: 15.5px;
-    color: var(--ink-2);
-  }
-  .role-points li {
-    position: relative;
-    padding-left: 22px;
-  }
-  .role-points li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.78em;
-    width: 10px;
-    height: 1px;
-    background: var(--accent);
-  }
-  .role .chips {
-    margin-top: 2px;
-  }
-  @media (min-width: 900px) {
-    .era {
-      grid-template-columns: 260px minmax(0, 1fr);
-    }
-    .era-name {
-      padding-top: 6px;
-    }
-  }
-
   /* Education */
   .edu {
     list-style: none;
@@ -630,102 +446,13 @@ const rest = projects.filter((p) => !p.data.featured);
   .contact {
     padding-block: clamp(96px, 14vw, 180px);
   }
-  .contact-title {
-    font-size: clamp(32px, 4.6vw, 60px);
-    line-height: 1.02;
-    max-width: 18ch;
-    margin-top: 24px;
-  }
-  .contact-lede {
-    margin-top: 28px;
-    max-width: 48ch;
-    font-size: 18px;
-    color: var(--ink-2);
-  }
-  .contact-mail-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px 20px;
-    margin-top: 44px;
-  }
-  .copy-btn {
-    position: relative;
-    display: inline-grid;
-    align-items: center;
-    height: 36px;
-    padding: 0 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    background: none;
-    color: var(--muted);
-    font: inherit;
-    font-size: 13px;
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .copy-btn:hover,
-  .copy-btn:focus-visible {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .copy-btn > span {
-    grid-area: 1 / 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    transition: opacity 0.2s;
-  }
-  .copy-btn :global(svg) {
-    width: 14px;
-    height: 14px;
-  }
-  .copy-done {
-    opacity: 0;
-  }
-  .copy-btn.copied {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .copy-btn.copied .copy-idle {
-    opacity: 0;
-  }
-  .copy-btn.copied .copy-done {
-    opacity: 1;
-  }
-  .contact-mail {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    font-size: clamp(20px, 3vw, 36px);
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: 6px;
-    transition: color 0.2s, border-color 0.2s;
-    overflow-wrap: anywhere;
-  }
-  .contact-mail :global(svg) {
-    width: 0.6em;
-    height: 0.6em;
-    flex: none;
-    transition: transform 0.3s;
-  }
-  .contact-mail:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
-  .contact-mail:hover :global(svg) {
-    transform: translate(4px, -4px);
-  }
   .contact-links {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     list-style: none;
     padding: 0;
-    margin: 40px 0 0;
+    margin: 28px 0 0;
   }
   .contact-links a {
     display: inline-flex;
