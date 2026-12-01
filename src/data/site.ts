@@ -1,8 +1,8 @@
 export const site = {
   name: 'Daniel Lepold',
-  title: 'Daniel Lepold: Software for the built environment',
+  title: 'Daniel Lepold: Software for the built environment & sport science',
   description:
-    'Computational structural engineer turned software engineer. AEC & BIM software, geospatial tooling, SDKs and cloud backends, and computer vision for sport science.',
+    'Software engineer and data scientist: BIM and GIS software for the built environment, and sport science, computer vision, performance monitoring and data analytics.',
   email: 'lepold.daniel@gmail.com',
   links: {
     github: 'https://github.com/DanielLepold',
