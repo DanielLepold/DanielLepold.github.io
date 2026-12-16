@@ -13,7 +13,7 @@ const projects = defineCollection({
     order: z.number(),
     featured: z.boolean().default(false),
     area: z.enum(['Sport science', 'AEC & data', 'Computer vision', 'MLOps', 'Deep learning']),
-    illustration: z.enum(['hammer', 'carbon', 'graph', 'football', 'vo2', 'mlops', 'animals']),
+    illustration: z.enum(['hammer', 'carbon', 'graph', 'football', 'vo2', 'hrv', 'load', 'mlops', 'animals']),
     tags: z.array(z.string()),
     repo: z.string().url().optional(),
     article: z.string().url().optional(),

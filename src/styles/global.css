@@ -494,6 +494,56 @@ p {
   margin-top: 2.5em;
 }
 
+/* Figures are white-background plots: keep them on a white sheet in both themes. */
+.prose figure {
+  margin: 2em 0 0;
+}
+
+.prose figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: clamp(8px, 1.6vw, 16px);
+}
+
+.prose figure.narrow {
+  max-width: 480px;
+}
+
+.prose figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Override Shiki's inline dark theme so terminal output matches the page. */
+.prose pre,
+.prose pre.astro-code {
+  background-color: var(--surface-2) !important;
+  color: var(--ink-2) !important;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+}
+
+.prose pre code,
+.prose pre code span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: inherit !important;
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
 /* Longer explanatory paragraphs are justified; hyphenation keeps the spacing even,
    also in the narrow phone column. Narrow cards stay left-aligned. */
 .about-text p,
